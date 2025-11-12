@@ -2,14 +2,16 @@
 nixPkgs = ['php82', 'php82Packages.composer', 'nodejs', 'redis']
 
 [phases.install]
-cmds = ['composer install --no-dev --optimize-autoloader']
+cmds = [
+    'composer install --no-dev --no-scripts --optimize-autoloader',
+    'composer run-script post-autoload-dump'
+]
 
 [phases.build]
 cmds = [
     'php artisan config:cache',
     'php artisan route:cache',
-    'php artisan view:cache',
-    'php artisan migrate --force'
+    'php artisan view:cache'
 ]
 
 [start]
